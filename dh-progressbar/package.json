@@ -1,0 +1,28 @@
+{
+  "name": "dh-progressbar",
+  "version": "1.0.0",
+  "author": "Hogwarts RP",
+  "description": "Compact parchment progress bar positioned above the bottom HUD, reusable via exports.",
+  "license": "MIT",
+  "private": true,
+  "mafiahub": {
+    "serverScripts": [
+      "dist/server.js"
+    ],
+    "clientScripts": [
+      "dist/client.js"
+    ],
+    "files": [
+      "dist/client.js",
+      "dist/index.html",
+      "dist/uihud/**"
+    ],
+    "exports": [
+      "start",
+      "stop",
+      "getDuration"
+    ],
+    "errorBehavior": "continue",
+    "priority": -700
+  }
+}
