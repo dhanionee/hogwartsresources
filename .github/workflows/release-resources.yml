@@ -1,0 +1,47 @@
+name: Package & Release Resources
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "*/**"
+      - ".github/workflows/release-resources.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package each resource into a zip
+        run: |
+          mkdir -p .release-assets
+          for dir in */; do
+            name="${dir%/}"
+            if [ -f "$name/package.json" ]; then
+              echo "Packaging $name..."
+              zip -r ".release-assets/${name}.zip" "$name" \
+                -x "*.git*" "*/node_modules/*" "*/.DS_Store" "*/Thumbs.db"
+            fi
+          done
+          ls -lh .release-assets
+
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="latest"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" .release-assets/*.zip --clobber
+          else
+            gh release create "$TAG" .release-assets/*.zip \
+              --title "ArcaneMP Hogwarts RP Resources (Latest)" \
+              --notes "Individual .zip downloads for each resource. Extract directly into your server's \`resources/\` folder." \
+              --latest
+          fi
