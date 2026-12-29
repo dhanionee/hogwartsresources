@@ -1,0 +1,28 @@
+{
+  "name": "dh-mysql",
+  "version": "1.0.0",
+  "author": "Hogwarts RP",
+  "description": "Adapter exposing mysql resource through the dh-mysql API surface.",
+  "license": "MIT",
+  "private": true,
+  "mafiahub": {
+    "serverScripts": [
+      "dist/server.js"
+    ],
+    "exports": [
+      "migrate",
+      "query",
+      "scalar",
+      "update",
+      "transaction"
+    ],
+    "resourceDependencies": [
+      {
+        "name": "mysql",
+        "version": ">=1.0.0"
+      }
+    ],
+    "errorBehavior": "continue",
+    "priority": -880
+  }
+}
