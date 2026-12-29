@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sorting Hat</title>
+    <style>
+      @font-face {
+        font-family: "Cinzel";
+        src: url("fonts/Cinzel-Variable.ttf") format("truetype");
+        font-weight: 400 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Spectral";
+        src: url("fonts/Spectral-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      :root {
+        --white: #f5f5f5;
+        --muted: rgba(245, 245, 245, 0.68);
+        --dim: rgba(245, 245, 245, 0.44);
+        --panel: rgba(8, 8, 10, 0.9);
+        --ink: #0c0c0c;
+        --font-display: "Cinzel", Georgia, serif;
+        --font-body: "Spectral", Georgia, serif;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      [hidden] { display: none !important; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        color: var(--white);
+        font-family: var(--font-body);
+        user-select: none;
+      }
+
+      button { font: inherit; color: inherit; cursor: pointer; }
+      button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        background: linear-gradient(180deg, transparent 62%, rgba(4, 5, 8, 0.72) 100%);
+        padding: 0 28px 16px;
+      }
+
+      .card {
+        position: relative;
+        width: min(920px, 94vw);
+        padding: 13px 22px 12px;
+        background: rgba(8, 8, 10, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 16px 40px rgba(0, 0, 0, 0.65);
+        border-radius: 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+      }
+      .card::before, .card::after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-color: rgba(255, 255, 255, 0.56);
+        border-style: solid;
+        pointer-events: none;
+      }
+      .card::before { top: 5px; left: 5px; border-width: 1px 0 0 1px; }
+      .card::after { bottom: 5px; right: 5px; border-width: 0 1px 1px 0; }
+
+      .head-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .head-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .head-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .lang-toggle {
+        display: flex;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .lang-btn {
+        padding: 3px 9px;
+        border: 0;
+        background: none;
+        font-family: var(--font-display);
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--dim);
+      }
+      .lang-btn.on {
+        background: #f5f5f5;
+        color: var(--ink);
+      }
+
+      .crest-top {
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+      }
+
+      h1 {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #ffffff;
+        line-height: 1.1;
+      }
+
+      .step {
+        margin-top: 2px;
+        font-family: var(--font-display);
+        font-size: 9.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+
+      .prompt {
+        font-size: 17px;
+        line-height: 1.38;
+        color: #ffffff;
+        margin-bottom: 12px;
+      }
+
+      .choices {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 14px;
+      }
+      .choice {
+        width: 100%;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-align: left;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 2px;
+        font-size: 14px;
+        color: var(--white);
+        transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+      }
+      .choice:hover {
+        background: #f5f5f5;
+        color: var(--ink);
+        border-color: #f5f5f5;
+      }
+      .choice .num {
+        flex: 0 0 20px;
+        font-family: var(--font-display);
+        font-size: 10.5px;
+        font-weight: 700;
+        opacity: 0.65;
+      }
+
+      #revealPane {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .reveal-meta { flex: 1; min-width: 0; }
+      .reveal-crest {
+        width: 54px;
+        height: 54px;
+        flex: 0 0 54px;
+        object-fit: contain;
+      }
+      .house-name {
+        font-family: var(--font-display);
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #ffffff;
+      }
+      .motto {
+        margin-top: 4px;
+        font-size: 14.5px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+
+      .btn {
+        flex: 0 0 auto;
+        padding: 11px 28px;
+        background: #f5f5f5;
+        color: var(--ink);
+        border: 1px solid #f5f5f5;
+        border-radius: 2px;
+        font-family: var(--font-display);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .btn:hover { background: #ffffff; }
+
+      .foot {
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--dim);
+      }
+
+      .hat-subtitle {
+        position: fixed;
+        left: 50%;
+        bottom: 204px;
+        transform: translateX(-50%);
+        max-width: min(920px, 90vw);
+        padding: 4px 18px;
+        font-family: var(--font-body);
+        font-size: 22px;
+        font-style: italic;
+        letter-spacing: 0.02em;
+        color: #faf8f2;
+        text-align: center;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.98), 0 0 26px rgba(0, 0, 0, 0.92);
+        pointer-events: none;
+        z-index: 40;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .choice { transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hat-subtitle" id="hatSubtitle" hidden></div>
+    <div class="backdrop">
+      <main class="card" aria-label="Sorting Hat Ceremony">
+        <div class="head-row">
+          <div class="head-left">
+            <img class="crest-top" id="topCrest" src="img/hogwarts-crest.png" alt="" width="34" height="34" />
+            <div>
+              <h1>Sorting Hat</h1>
+              <div class="step" id="stepText">Preparing ceremony</div>
+            </div>
+          </div>
+          <div class="head-right">
+            <div class="foot" id="footHint">1–4 choose · Esc close</div>
+            <div class="lang-toggle" role="group" aria-label="Language">
+              <button type="button" class="lang-btn on" data-lang="en">EN</button>
+              <button type="button" class="lang-btn" data-lang="id">ID</button>
+            </div>
+          </div>
+        </div>
+
+        <section id="quizPane" style="width:100%;">
+          <p class="prompt" id="promptText"></p>
+          <div class="choices" id="choicesEl"></div>
+        </section>
+
+        <section id="revealPane" hidden>
+          <img class="reveal-crest" id="revealCrest" src="img/hogwarts-crest.png" alt="" width="68" height="68" />
+          <div class="reveal-meta">
+            <div class="house-name" id="houseName"></div>
+            <p class="motto" id="mottoText"></p>
+          </div>
+          <button type="button" class="btn" id="acceptBtn">Accept</button>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const send = (event, payload) => {
+        try { callEvent(event, JSON.stringify(payload || {})); } catch {}
+      };
+
+      const CRESTS = {
+        gryffindor: "img/gryffindor.png",
+        hufflepuff: "img/hufflepuff.png",
+        ravenclaw: "img/ravenclaw.png",
+        slytherin: "img/slytherin.png",
+      };
+
+      const HOUSE_AUDIO = {
+        gryffindor: "audio/gryffindor.wav",
+        hufflepuff: "audio/hufflepuff.wav",
+        ravenclaw: "audio/ravenclaw.wav",
+        slytherin: "audio/slytherin.wav",
+      };
+      const VOICE_SUBS = {
+        "audio/intro.wav": {
+          en: "Ah, yes — a bit older than the others, aren't you?",
+          id: "Ah, ya — sedikit lebih tua dari yang lain, bukan?",
+        },
+        "audio/intro2.wav": {
+          en: "You come here with preferences and preconceptions — certain expectations.",
+          id: "Kau datang dengan pilihan dan dugaan — serta harapan tertentu.",
+        },
+        "audio/thinking.wav": {
+          en: "Hmm. I wonder. Hmm. I detect something in you...",
+          id: "Hmm. Aku bertanya-tanya. Hmm. Aku merasakan sesuatu dalam dirimu...",
+        },
+        "audio/gryffindor.wav": {
+          en: "Mmm, there is no doubt. You belong in — Gryffindor!",
+          id: "Mmm, tak ada keraguan lagi. Tempatmu di — Gryffindor!",
+        },
+        "audio/hufflepuff.wav": {
+          en: "Very well, then. Better be — Hufflepuff!",
+          id: "Baiklah kalau begitu. Lebih baik — Hufflepuff!",
+        },
+        "audio/ravenclaw.wav": {
+          en: "Very well, then. You belong in — Ravenclaw!",
+          id: "Baiklah kalau begitu. Tempatmu di — Ravenclaw!",
+        },
+        "audio/slytherin.wav": {
+          en: "It is decided. You belong in — Slytherin!",
+          id: "Sudah diputuskan. Tempatmu di — Slytherin!",
+        },
+      };
+      const hatSubtitleEl = document.getElementById("hatSubtitle");
+      let activeVoice = null;
+      let activeVoiceSrc = "";
+      let introFollowupTimer = null;
+      let revealDelayTimer = null;
+      let standTimer = null;
+      let deliberatingAt = 0;
+      let submitting = false;
+      let stoodForResult = false;
+      const MIN_DELIBERATE_MS = 2500;
+
+      function clearCeremonyTimers() {
+        if (introFollowupTimer) { clearTimeout(introFollowupTimer); introFollowupTimer = null; }
+        if (revealDelayTimer) { clearTimeout(revealDelayTimer); revealDelayTimer = null; }
+        if (standTimer) { clearTimeout(standTimer); standTimer = null; }
+      }
+
+      function updateSubtitle() {
+        const sub = VOICE_SUBS[activeVoiceSrc];
+        if (!sub) {
+          hatSubtitleEl.hidden = true;
+          return;
+        }
+        hatSubtitleEl.textContent = lang === "id" ? sub.id : sub.en;
+        hatSubtitleEl.hidden = false;
+      }
+
+      function stopVoice() {
+        if (introFollowupTimer) { clearTimeout(introFollowupTimer); introFollowupTimer = null; }
+        if (activeVoice) {
+          try {
+            activeVoice.pause();
+            activeVoice.currentTime = 0;
+          } catch {}
+          activeVoice = null;
+        }
+        activeVoiceSrc = "";
+        hatSubtitleEl.hidden = true;
+      }
+
+      function playVoice(src, onEnded) {
+        stopVoice();
+        if (!src) {
+          if (typeof onEnded === "function") onEnded();
+          return;
+        }
+        activeVoiceSrc = src;
+        updateSubtitle();
+        try {
+          const a = new Audio(src);
+          a.volume = 0.9;
+          let finished = false;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+            if (activeVoice === a) stopVoice();
+            if (typeof onEnded === "function") onEnded();
+          };
+          a.addEventListener("ended", finish);
+          a.addEventListener("error", finish);
+          activeVoice = a;
+          a.play().catch(finish);
+        } catch {
+          if (typeof onEnded === "function") onEnded();
+        }
+      }
+
+      const stepText = document.getElementById("stepText");
+      const promptText = document.getElementById("promptText");
+      const choicesEl = document.getElementById("choicesEl");
+      const quizPane = document.getElementById("quizPane");
+      const revealPane = document.getElementById("revealPane");
+      const revealCrest = document.getElementById("revealCrest");
+      const houseName = document.getElementById("houseName");
+      const mottoText = document.getElementById("mottoText");
+      const acceptBtn = document.getElementById("acceptBtn");
+      const footHint = document.getElementById("footHint");
+      const langBtns = Array.from(document.querySelectorAll(".lang-btn"));
+
+      let lang = "en";
+      let questions = [];
+      let idx = 0;
+      let answers = [];
+      let done = false;
+      let resultData = null;
+
+      function applyLangUi() {
+        for (const b of langBtns) b.classList.toggle("on", b.dataset.lang === lang);
+        acceptBtn.textContent = lang === "id" ? "Terima" : "Accept";
+        footHint.textContent = lang === "id" ? "1–4 pilih · Esc tutup" : "1–4 choose · Esc close";
+        updateSubtitle();
+        if (done && resultData) {
+          stepText.textContent = lang === "id" ? "Asrama Ditetapkan" : "House Assigned";
+          mottoText.textContent = lang === "id" ? (resultData.mottoId || resultData.mottoEn || "") : (resultData.mottoEn || "");
+        } else if (idx >= questions.length && questions.length > 0) {
+          stepText.textContent = lang === "id" ? "Menimbang" : "Deliberating";
+          promptText.textContent = lang === "id"
+            ? "Topi Seleksi sedang menimbang pilihanmu..."
+            : "The Sorting Hat weighs your choices...";
+        } else {
+          renderQuestion();
+        }
+      }
+
+      for (const b of langBtns) {
+        b.addEventListener("click", () => {
+          lang = b.dataset.lang === "id" ? "id" : "en";
+          applyLangUi();
+        });
+      }
+
+      function renderQuestion() {
+        const q = questions[idx];
+        if (!q) return;
+        stepText.textContent = lang === "id"
+          ? `Pertanyaan ${idx + 1} dari ${questions.length}`
+          : `Question ${idx + 1} of ${questions.length}`;
+        promptText.textContent = lang === "id" ? (q.id || q.en) : (q.en || q.prompt);
+        choicesEl.textContent = "";
+        q.choices.forEach((ch, cIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice";
+          const num = document.createElement("span");
+          num.className = "num";
+          num.textContent = String(cIdx + 1);
+          const lbl = document.createElement("span");
+          lbl.textContent = lang === "id" ? (ch.id || ch.en) : (ch.en || ch.label);
+          btn.append(num, lbl);
+          btn.addEventListener("click", () => pick(cIdx));
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      function triggerStandOnce() {
+        if (stoodForResult) return;
+        stoodForResult = true;
+        if (standTimer) { clearTimeout(standTimer); standTimer = null; }
+        send("standCelebrate");
+      }
+
+      function showReveal(d) {
+        resultData = d;
+        const house = String(d.house || "Gryffindor");
+        submitting = false;
+        done = true;
+        quizPane.hidden = true;
+        revealPane.hidden = false;
+        revealCrest.src = CRESTS[house.toLowerCase()] || "img/hogwarts-crest.png";
+        houseName.textContent = house;
+        applyLangUi();
+        const voiceSrc = HOUSE_AUDIO[house.toLowerCase()] || "";
+        // Fallback timer ensures student stands up & removes the Hat even if audio is muted.
+        standTimer = setTimeout(triggerStandOnce, 3250);
+        playVoice(voiceSrc, () => {
+          triggerStandOnce();
+        });
+      }
+
+      function pick(cIdx) {
+        if (done || submitting || !questions[idx]) return;
+        answers[idx] = cIdx;
+        idx += 1;
+        if (idx >= questions.length) {
+          submitting = true;
+          deliberatingAt = Date.now();
+          stepText.textContent = lang === "id" ? "Menimbang" : "Deliberating";
+          promptText.textContent = lang === "id"
+            ? "Topi Seleksi sedang menimbang pilihanmu..."
+            : "The Sorting Hat weighs your choices...";
+          choicesEl.textContent = "";
+          send("deliberate");
+          playVoice("audio/thinking.wav");
+          send("submit", { answers });
+        } else {
+          renderQuestion();
+        }
+      }
+
+      acceptBtn.addEventListener("click", () => {
+        clearCeremonyTimers();
+        stopVoice();
+        send("close");
+      });
+
+      window.addEventListener("wheel", (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+      window.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && (e.key === "+" || e.key === "-" || e.key === "=" || e.key === "0")) {
+          e.preventDefault();
+          return;
+        }
+        if (e.key === "Escape") { clearCeremonyTimers(); stopVoice(); send("close"); return; }
+        if (done) {
+          if (e.key === "Enter") { clearCeremonyTimers(); stopVoice(); send("close"); }
+          return;
+        }
+        if (submitting) return;
+        const n = Number(e.key);
+        if (n >= 1 && n <= 4) pick(n - 1);
+      });
+
+      window.addEventListener("sh:open", (e) => {
+        const d = e.detail || {};
+        clearCeremonyTimers();
+        questions = Array.isArray(d.questions) ? d.questions : [];
+        idx = 0;
+        answers = [];
+        done = false;
+        submitting = false;
+        stoodForResult = false;
+        deliberatingAt = 0;
+        quizPane.hidden = false;
+        revealPane.hidden = true;
+        renderQuestion();
+        playVoice("audio/intro.wav", () => {
+          if (done || submitting) return;
+          introFollowupTimer = setTimeout(() => {
+            introFollowupTimer = null;
+            if (!done && !submitting) playVoice("audio/intro2.wav");
+          }, 350);
+        });
+      });
+
+      window.addEventListener("sh:result", (e) => {
+        const d = e.detail || {};
+        const elapsed = deliberatingAt > 0 ? Date.now() - deliberatingAt : MIN_DELIBERATE_MS;
+        const waitMs = Math.max(0, MIN_DELIBERATE_MS - elapsed);
+        if (revealDelayTimer) clearTimeout(revealDelayTimer);
+        if (waitMs > 40) {
+          revealDelayTimer = setTimeout(() => {
+            revealDelayTimer = null;
+            showReveal(d);
+          }, waitMs);
+        } else {
+          showReveal(d);
+        }
+      });
+
+      send("ready");
+    </script>
+  </body>
+</html>

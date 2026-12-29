@@ -1,0 +1,55 @@
+{
+  "enabled": true,
+  "allowPlayerResort": false,
+  "interactKey": "f",
+  "admins": [],
+  "seat": {
+    "x": 369101.5,
+    "y": -449263.31,
+    "z": -81852.1,
+    "yaw": -97.17,
+    "capsuleHalfHeight": 90,
+    "radius": 140,
+    "targetDistance": 200
+  },
+  "stool": {
+    "enabled": true,
+    "restingHat": true,
+    "model": "/Game/RiggedObjects/Props/SortingStool/SK_SortingStool.SK_SortingStool",
+    "forward": 0,
+    "right": 0,
+    "offsetZ": 0,
+    "seatOffset": {
+      "x": 0,
+      "y": 26.25,
+      "z": -9.1,
+      "yaw": 90
+    },
+    "restingHatOffset": {
+      "x": 0,
+      "y": -3.75,
+      "z": 66.2,
+      "pitch": 0,
+      "yaw": 0,
+      "roll": 0
+    }
+  },
+  "hat": {
+    "model": "/Game/RiggedObjects/Props/SortingHat/SK_SortingHat.SK_SortingHat",
+    "socket": "head",
+    "offset": {
+      "x": 13.8,
+      "y": 0.6,
+      "z": 0,
+      "pitch": -90,
+      "yaw": 0,
+      "roll": 0,
+      "scale": 1.04
+    }
+  },
+  "camera": {
+    "distance": 148,
+    "heightOffset": 10,
+    "targetOffsetZ": 38
+  }
+}

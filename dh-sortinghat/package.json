@@ -1,0 +1,31 @@
+{
+  "name": "dh-sortinghat",
+  "version": "1.0.0",
+  "author": "Hogwarts RP",
+  "description": "Standalone Great Hall Sorting Hat ceremony with native Sorting Stool, head-attached Sorting Hat, voiceovers, and JSON/MySQL persistence.",
+  "license": "MIT",
+  "private": true,
+  "mafiahub": {
+    "serverScripts": [
+      "dist/server.js"
+    ],
+    "clientScripts": [
+      "dist/client.js"
+    ],
+    "files": [
+      "dist/client.js",
+      "dist/index.html",
+      "dist/img/**",
+      "dist/fonts/**",
+      "dist/audio/**"
+    ],
+    "exports": [
+      "openFor",
+      "getHouse",
+      "setHouse",
+      "isSorted"
+    ],
+    "errorBehavior": "continue",
+    "priority": -190
+  }
+}
