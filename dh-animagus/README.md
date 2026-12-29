@@ -2,6 +2,10 @@
 
 Animagus transformation, winged flight, and Patronus summoning resource for ArcaneMP 1.20.0. Includes an open leather-bound grimoire UI (`dist/index.html`) with form filters, scale control, registration, flight controls, and Patronus presets.
 
+## Preview
+
+[Watch Animagus Preview Video (MP4)](https://cdn.discordapp.com/attachments/1587397780572348566/1587397782883537048/2026-12-29_16-08-46.mp4?ex=6b34cae3&is=6b337963&hm=7dc0e2917f91ff7f55c6beb10f5c63f6dd20393c770f7e48275d8265b9c5e837&)
+
 ## Features
 
 - 20 preconfigured animal form aliases in `config.json` (ground and winged forms).
