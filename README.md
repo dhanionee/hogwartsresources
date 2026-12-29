@@ -9,7 +9,7 @@ Standalone JavaScript resources for ArcaneMP 1.20.0 (Hogwarts Legacy multiplayer
 | [dh-animagus](./dh-animagus/README.md) | Animagus transformation grimoire, winged flight, and Patronus summoning using native animal forms and Hogwarts Legacy VFX. | Standalone JSON (`data/dh-animagus.json`) or optional MySQL (`dh-mysql`). |
 | [dh-newspaper](./dh-newspaper/README.md) | The Daily Prophet broadsheet with moving-photo support (`.mp4`, `.webm`, `.gif`, image), Wanted Posters, prop, and read animation. | Standalone JSON (`data/dh-newspaper.json`) or optional MySQL (`dh-mysql`). |
 | [dh-progressbar](./dh-progressbar/README.md) | Compact parchment progress bar above the bottom HUD, reusable via server/client exports with `X` cancellation. | None (optional `config.json`). |
-| [dh-sortinghat](./dh-sortinghat/README.md) | Great Hall Sorting Hat ceremony with native `SK_SortingStool`, head-attached `SK_SortingHat`, voiceovers, and robe house sync. | Standalone JSON (`data/dh-sortinghat.json`) or optional MySQL (`dh-mysql`). |
+| [dh-sortinghat](./dh-sortinghat/README.md) | Great Hall Sorting Hat ceremony with Sorting Stool, head-attached Sorting Hat, voiceovers, and robe house sync. | Standalone JSON (`data/dh-sortinghat.json`) or optional MySQL (`dh-mysql`). |
 | [dh-mysql](./dh-mysql/README.md) | Adapter exposing the `mysql` resource (`db` export) through the `dh-mysql` query/scalar/update/transaction/migrate API. | MySQL (`mysql` resource). |
 
 ## Installation
