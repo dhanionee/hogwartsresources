@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Daily Prophet</title>
+  <style>
+    @font-face {
+      font-family: "Cinzel";
+      src: url("fonts/Cinzel-Variable.ttf") format("truetype");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Spectral";
+      src: url("fonts/Spectral-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Spectral";
+      src: url("fonts/Spectral-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    :root {
+      --paper-light: #e4cfa3;
+      --paper-mid: #d3b884;
+      --paper-edge: #a88754;
+      --ink: #17120c;
+      --ink-soft: #3a2d1f;
+      --gold: #c9972c;
+      --gold-shadow: #6e4e10;
+      --crimson: #7a1f1c;
+      --rule: rgba(23, 18, 12, 0.42);
+      --rule-heavy: #17120c;
+      --font-display: "Cinzel", Georgia, serif;
+      --font-body: "Spectral", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: var(--font-body);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
+    }
+
+    .spread {
+      position: relative;
+      width: min(1018px, 94vw);
+      aspect-ratio: 1018 / 668;
+      max-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: url("img/prophet_bg.png") center / 100% 100% no-repeat;
+      filter: drop-shadow(0 28px 56px rgba(0, 0, 0, 0.78));
+    }
+
+    .sheet {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .sheet-left { padding: 58px 44px 54px 62px; }
+    .sheet-right { padding: 58px 62px 54px 44px; }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: 38px 1fr 38px;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 5px;
+      border-bottom: 2px double var(--rule-heavy);
+    }
+
+    .masthead img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: grayscale(0.55) sepia(0.35) contrast(1.2);
+    }
+
+    .mast-title {
+      text-align: center;
+      font-family: var(--font-display);
+      line-height: 0.96;
+    }
+
+    .mast-the {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 1px;
+    }
+
+    .mast-main {
+      font-size: clamp(19px, 2.2vw, 26px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .mast-gold {
+      color: var(--gold);
+      text-shadow: 1px 1px 0 var(--gold-shadow);
+    }
+
+    .mast-sub {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 7.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding: 3px 0;
+      border-bottom: 1px solid var(--rule-heavy);
+      margin-bottom: 8px;
+    }
+
+    .banner-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exclusive-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      background: var(--ink);
+      color: var(--paper-light);
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .date-tag {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .big-headline {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.4vw, 28px);
+      font-weight: 700;
+      line-height: 1.04;
+      text-align: center;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 4px 0 6px;
+      border-bottom: 2px solid var(--rule-heavy);
+      margin-bottom: 8px;
+    }
+
+    .lead-subhead {
+      text-align: center;
+      font-size: 12.5px;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 2px solid var(--rule-heavy);
+      background: #c7ab7a;
+      overflow: hidden;
+      margin-bottom: 9px;
+      flex-shrink: 0;
+    }
+
+    .photo-frame video,
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(0.82) sepia(0.28) contrast(1.16) brightness(0.95);
+    }
+
+    .moving-plate {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 42%, #ead8af 0%, #bf9f69 85%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .moving-plate img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: grayscale(0.65) sepia(0.35) contrast(1.25);
+      animation: kenburns 8s ease-in-out infinite alternate;
+    }
+
+    .moving-plate span {
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    @keyframes kenburns {
+      0% { transform: scale(1) translate(-3px, 2px); }
+      100% { transform: scale(1.1) translate(3px, -2px); }
+    }
+
+    .scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .scroll-area::-webkit-scrollbar { width: 4px; }
+    .scroll-area::-webkit-scrollbar-thumb { background: rgba(23, 18, 12, 0.35); }
+
+    .article-body {
+      font-size: 13px;
+      line-height: 1.48;
+      text-align: justify;
+      white-space: pre-wrap;
+    }
+
+    .article-body::first-letter {
+      float: left;
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 0.82;
+      padding: 3px 7px 2px 3px;
+      margin: 2px 6px 0 0;
+      border: 2px solid var(--rule-heavy);
+      background: rgba(23, 18, 12, 0.08);
+    }
+
+    .byline {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dotted var(--rule-heavy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .right-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .tab-btn {
+      padding: 4px 6px;
+      border: 1px solid rgba(23, 18, 12, 0.55);
+      background: rgba(58, 38, 16, 0.06);
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .tab-btn:hover { background: rgba(58, 38, 16, 0.14); color: var(--ink); }
+    .tab-btn[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #efe0bd; }
+
+    .panel { display: none; flex: 1; min-height: 0; flex-direction: column; }
+    .panel.active { display: flex; }
+
+    .edition-item {
+      width: 100%;
+      text-align: left;
+      padding: 7px 9px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(23, 18, 12, 0.45);
+      background: rgba(58, 38, 16, 0.05);
+    }
+
+    .edition-item:hover { background: rgba(58, 38, 16, 0.12); }
+    .edition-item.active {
+      border: 1.5px solid var(--ink);
+      background: rgba(23, 18, 12, 0.12);
+    }
+
+    .edition-item h3 {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.18;
+      margin-bottom: 2px;
+    }
+
+    .edition-item p {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .poster-box {
+      border: 1.5px solid var(--ink);
+      padding: 10px;
+      margin-bottom: 10px;
+      background: rgba(58, 38, 16, 0.06);
+    }
+
+    .poster-head {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      border-bottom: 1.5px solid var(--rule-heavy);
+      padding-bottom: 3px;
+      margin-bottom: 6px;
+    }
+
+    .bounty-bar {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: var(--ink);
+      color: var(--paper-light);
+      padding: 3px 6px;
+      margin-bottom: 6px;
+    }
+
+    .pub-form {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .type-btn {
+      padding: 5px 8px;
+      border: 1px solid rgba(23, 18, 12, 0.55);
+      background: rgba(58, 38, 16, 0.06);
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .type-btn:hover { background: rgba(58, 38, 16, 0.14); color: var(--ink); }
+    .type-btn.active { background: var(--ink); border-color: var(--ink); color: #efe0bd; }
+
+    .field { display: flex; flex-direction: column; gap: 2px; }
+    .field label {
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .field input, .field textarea {
+      border: 1px solid rgba(23, 18, 12, 0.42);
+      border-bottom: 1.5px solid var(--ink);
+      background: rgba(58, 38, 16, 0.06);
+      padding: 5px 8px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .field input::placeholder, .field textarea::placeholder {
+      color: rgba(58, 45, 31, 0.58);
+      font-style: italic;
+    }
+
+    .field textarea { flex: 1; min-height: 76px; resize: none; line-height: 1.4; }
+
+    .btn-print {
+      padding: 7px 14px;
+      border: 1.5px solid #2e0a09;
+      background: #73201b;
+      color: #f3e4c2;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .btn-print:hover { background: #5a1714; }
+
+    .btn-del {
+      padding: 2px 7px;
+      border: 1px solid var(--crimson);
+      background: transparent;
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    .btn-del:hover { background: var(--crimson); color: #f7eedc; }
+
+    .footer-strip {
+      margin-top: 8px;
+      padding-top: 5px;
+      border-top: 2px solid var(--rule-heavy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .close-link {
+      border: 1px solid var(--rule-heavy);
+      background: transparent;
+      padding: 2px 8px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .close-link:hover { background: var(--ink); color: var(--paper-light); }
+
+    .status-line { font-family: var(--font-body); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; }
+    .status-line.error { color: var(--crimson); font-style: normal; font-weight: 600; }
+    .status-line.ok { color: #1f4f2a; font-style: normal; font-weight: 600; }
+
+    .empty-msg {
+      padding: 22px 10px;
+      text-align: center;
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .moving-plate img { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="spread" aria-label="The Daily Prophet">
+    <section class="sheet sheet-left">
+      <header class="masthead">
+        <img src="img/prophet-emblem.svg" width="42" height="42" alt="" />
+        <div class="mast-title">
+          <span class="mast-the">The</span>
+          <span class="mast-main">Daily <span class="mast-gold">P</span>rophet</span>
+        </div>
+        <img src="img/prophet-emblem.svg" width="42" height="42" alt="" />
+      </header>
+      <div class="mast-sub">The Wizarding World's Bestselling Broadsheet</div>
+
+      <div class="scroll-area" id="lead-story">
+        <div class="empty-msg">No articles printed yet. Use the Publish tab on the right page.</div>
+      </div>
+
+      <footer class="footer-strip">
+        <span id="left-foot">Front Page Edition</span>
+        <span class="status-line" id="status-msg" role="status" aria-live="polite">Press ready</span>
+      </footer>
+    </section>
+
+    <section class="sheet sheet-right">
+      <header class="masthead">
+        <img src="img/prophet-emblem.svg" width="42" height="42" alt="" />
+        <div class="mast-title">
+          <span class="mast-the">The</span>
+          <span class="mast-main">Daily <span class="mast-gold">P</span>rophet</span>
+        </div>
+        <img src="img/prophet-emblem.svg" width="42" height="42" alt="" />
+      </header>
+      <div class="mast-sub">Dispatches · Wanted Notices · Printing Press</div>
+
+      <div class="right-tabs" role="tablist" aria-label="Right page sections">
+        <button type="button" class="tab-btn" role="tab" id="tab-editions" aria-selected="true" aria-controls="panel-editions">Editions</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-wanted" aria-selected="false" aria-controls="panel-wanted">Wanted</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-publish" aria-selected="false" aria-controls="panel-publish">Publish</button>
+      </div>
+
+      <div class="panel active" role="tabpanel" id="panel-editions" aria-labelledby="tab-editions">
+        <div class="scroll-area" id="side-list">
+          <div class="empty-msg">No articles published yet.</div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-wanted" aria-labelledby="tab-wanted">
+        <div class="scroll-area" id="wanted-list">
+          <div class="empty-msg">No active Wanted Posters.</div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-publish" aria-labelledby="tab-publish">
+        <form class="pub-form" id="publish-form">
+          <div class="field">
+            <label>Edition Type</label>
+            <div class="type-toggle" role="group" aria-label="Edition Type">
+              <button type="button" class="type-btn active" data-kind="article">Article</button>
+              <button type="button" class="type-btn" data-kind="wanted">Wanted Poster</button>
+            </div>
+          </div>
+
+          <div class="field" id="bounty-wrap" hidden>
+            <label for="f-bounty">Reward (Galleons)</label>
+            <input id="f-bounty" type="number" min="0" max="100000" value="250" />
+          </div>
+
+          <div class="field">
+            <label for="f-headline">Headline</label>
+            <input id="f-headline" type="text" maxlength="140" placeholder="Enter headline..." required />
+          </div>
+
+          <div class="field">
+            <label for="f-subhead">Subheadline</label>
+            <input id="f-subhead" type="text" maxlength="180" placeholder="Optional deck line..." />
+          </div>
+
+          <div class="field">
+            <label for="f-media">Moving Photo URL (.mp4, .webm, .gif)</label>
+            <input id="f-media" type="url" maxlength="512" placeholder="https://example.com/clip.mp4" />
+          </div>
+
+          <div class="field" style="flex:1;min-height:0;">
+            <label for="f-body">Story Text</label>
+            <textarea id="f-body" maxlength="2200" placeholder="Write the edition..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-print">Print Edition</button>
+        </form>
+      </div>
+
+      <footer class="footer-strip">
+        <span id="issue-count">0 editions</span>
+        <button type="button" class="close-link" id="btn-close">Close (Esc)</button>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      window.addEventListener("wheel", (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+      window.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && (e.key === "+" || e.key === "-" || e.key === "=" || e.key === "0")) e.preventDefault();
+        if (e.key === "Escape") send("close");
+      });
+
+      const send = (name, data) => {
+        try {
+          if (typeof callEvent === "function") callEvent(name, JSON.stringify(data || {}));
+        } catch (_) {}
+      };
+
+      const state = {
+        issues: [],
+        canPublish: true,
+        selectedId: null
+      };
+
+      let selectedKind = "article";
+      const leadEl = document.getElementById("lead-story");
+      const sideEl = document.getElementById("side-list");
+      const wantedEl = document.getElementById("wanted-list");
+      const statusEl = document.getElementById("status-msg");
+      const publishTab = document.getElementById("tab-publish");
+      const bountyWrap = document.getElementById("bounty-wrap");
+
+      function setStatus(text, kind) {
+        statusEl.textContent = text || "";
+        statusEl.className = "status-line" + (kind ? " " + kind : "");
+      }
+
+      function switchTab(id) {
+        for (const btn of document.querySelectorAll(".tab-btn")) {
+          const on = btn.id === id;
+          btn.setAttribute("aria-selected", on ? "true" : "false");
+          const panel = document.getElementById(btn.getAttribute("aria-controls"));
+          if (panel) panel.classList.toggle("active", on);
+        }
+      }
+
+      function buildPhotoFrame(mediaUrl, alt) {
+        const frame = document.createElement("div");
+        frame.className = "photo-frame";
+        const url = String(mediaUrl || "").trim();
+
+        if (url && /\.(mp4|webm)(\?.*)?$/i.test(url)) {
+          const vid = document.createElement("video");
+          vid.src = url;
+          vid.autoplay = true;
+          vid.loop = true;
+          vid.muted = true;
+          vid.playsInline = true;
+          frame.appendChild(vid);
+        } else if (url) {
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = alt || "Daily Prophet photograph";
+          img.addEventListener("error", () => {
+            frame.innerHTML = "";
+            frame.appendChild(buildFallbackPlate());
+          }, { once: true });
+          frame.appendChild(img);
+        } else {
+          frame.appendChild(buildFallbackPlate());
+        }
+        return frame;
+      }
+
+      function buildFallbackPlate() {
+        const plate = document.createElement("div");
+        plate.className = "moving-plate";
+        const crest = document.createElement("img");
+        crest.src = "img/prophet-emblem.svg";
+        crest.alt = "";
+        const cap = document.createElement("span");
+        cap.textContent = "Daily Prophet Archive";
+        plate.appendChild(crest);
+        plate.appendChild(cap);
+        return plate;
+      }
+
+      function formatDate(iso) {
+        try {
+          return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+        } catch (_) {
+          return "Recent";
+        }
+      }
+
+      function renderLead(item) {
+        leadEl.innerHTML = "";
+        if (!item) {
+          const empty = document.createElement("div");
+          empty.className = "empty-msg";
+          empty.textContent = "No articles printed yet. Open Publish to print the first edition.";
+          leadEl.appendChild(empty);
+          return;
+        }
+
+        const row = document.createElement("div");
+        row.className = "banner-row";
+        const tag = document.createElement("span");
+        tag.className = "exclusive-tag";
+        tag.textContent = item.kind === "wanted" ? "Ministry Notice" : "Exclusive";
+        const dt = document.createElement("span");
+        dt.className = "date-tag";
+        dt.textContent = formatDate(item.createdAt);
+        row.appendChild(tag);
+        row.appendChild(dt);
+        leadEl.appendChild(row);
+
+        const h2 = document.createElement("h2");
+        h2.className = "big-headline";
+        h2.textContent = item.headline;
+        leadEl.appendChild(h2);
+
+        if (item.subhead) {
+          const sub = document.createElement("div");
+          sub.className = "lead-subhead";
+          sub.textContent = item.subhead;
+          leadEl.appendChild(sub);
+        }
+
+        leadEl.appendChild(buildPhotoFrame(item.mediaUrl, item.headline));
+
+        if (item.kind === "wanted" && item.bounty > 0) {
+          const bar = document.createElement("div");
+          bar.className = "bounty-bar";
+          bar.textContent = `Reward: ${item.bounty} Galleons`;
+          leadEl.appendChild(bar);
+        }
+
+        const body = document.createElement("div");
+        body.className = "article-body";
+        body.textContent = item.body;
+        leadEl.appendChild(body);
+
+        const by = document.createElement("div");
+        by.className = "byline";
+        const author = document.createElement("span");
+        author.textContent = `By ${item.author}`;
+        by.appendChild(author);
+        if (state.canPublish) {
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "btn-del";
+          del.textContent = "Remove";
+          del.addEventListener("click", () => send("delete", { id: item.id }));
+          by.appendChild(del);
+        }
+        leadEl.appendChild(by);
+      }
+
+      function renderLists() {
+        const articles = state.issues.filter((i) => i.kind !== "wanted");
+        const posters = state.issues.filter((i) => i.kind === "wanted");
+
+        const current = state.issues.find((i) => i.id === state.selectedId) || articles[0] || posters[0] || null;
+        state.selectedId = current ? current.id : null;
+        renderLead(current);
+
+        sideEl.innerHTML = "";
+        if (!articles.length) {
+          const e = document.createElement("div");
+          e.className = "empty-msg";
+          e.textContent = "No articles printed yet.";
+          sideEl.appendChild(e);
+        } else {
+          for (const a of articles) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "edition-item" + (a.id === state.selectedId ? " active" : "");
+            const h = document.createElement("h3");
+            h.textContent = a.headline;
+            const p = document.createElement("p");
+            p.textContent = a.subhead || a.body;
+            btn.appendChild(h);
+            btn.appendChild(p);
+            btn.addEventListener("click", () => {
+              state.selectedId = a.id;
+              renderLists();
+            });
+            sideEl.appendChild(btn);
+          }
+        }
+
+        wantedEl.innerHTML = "";
+        if (!posters.length) {
+          const e = document.createElement("div");
+          e.className = "empty-msg";
+          e.textContent = "No active Wanted Posters.";
+          wantedEl.appendChild(e);
+        } else {
+          for (const w of posters) {
+            const box = document.createElement("div");
+            box.className = "poster-box";
+            const head = document.createElement("div");
+            head.className = "poster-head";
+            head.textContent = "Wanted";
+            const title = document.createElement("h3");
+            title.className = "big-headline";
+            title.style.fontSize = "15px";
+            title.style.borderBottom = "none";
+            title.textContent = w.headline;
+            box.appendChild(head);
+            box.appendChild(title);
+            if (w.bounty > 0) {
+              const bar = document.createElement("div");
+              bar.className = "bounty-bar";
+              bar.textContent = `Reward: ${w.bounty} Galleons`;
+              box.appendChild(bar);
+            }
+            const readBtn = document.createElement("button");
+            readBtn.type = "button";
+            readBtn.className = "tab-btn";
+            readBtn.style.width = "100%";
+            readBtn.textContent = "Open on Front Page";
+            readBtn.addEventListener("click", () => {
+              state.selectedId = w.id;
+              renderLead(w);
+            });
+            box.appendChild(readBtn);
+            wantedEl.appendChild(box);
+          }
+        }
+
+        document.getElementById("issue-count").textContent = `${state.issues.length} editions`;
+      }
+
+      for (const btn of document.querySelectorAll(".tab-btn[role='tab']")) {
+        btn.addEventListener("click", () => switchTab(btn.id));
+      }
+
+      for (const btn of document.querySelectorAll(".type-btn")) {
+        btn.addEventListener("click", () => {
+          selectedKind = btn.getAttribute("data-kind") || "article";
+          for (const b of document.querySelectorAll(".type-btn")) {
+            b.classList.toggle("active", b === btn);
+          }
+          bountyWrap.hidden = selectedKind !== "wanted";
+        });
+      }
+
+      document.getElementById("publish-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        send("publish", {
+          kind: selectedKind,
+          headline: document.getElementById("f-headline").value,
+          subhead: document.getElementById("f-subhead").value,
+          mediaUrl: document.getElementById("f-media").value,
+          bounty: Number(document.getElementById("f-bounty").value) || 0,
+          body: document.getElementById("f-body").value
+        });
+        document.getElementById("f-headline").value = "";
+        document.getElementById("f-subhead").value = "";
+        document.getElementById("f-media").value = "";
+        document.getElementById("f-body").value = "";
+        switchTab(selectedKind === "wanted" ? "tab-wanted" : "tab-editions");
+      });
+
+      document.getElementById("btn-close").addEventListener("click", () => send("close"));
+
+      window.addEventListener("prophet:sync", (e) => {
+        const d = e.detail || {};
+        if (Array.isArray(d.issues)) state.issues = d.issues;
+        state.canPublish = Boolean(d.canPublish);
+        publishTab.hidden = !state.canPublish;
+        renderLists();
+        if (d.notice) setStatus(d.notice, d.noticeKind || "ok");
+      });
+
+      window.addEventListener("prophet:error", (e) => {
+        setStatus((e.detail && e.detail.error) || "Action failed.", "error");
+      });
+
+      send("ready");
+    })();
+  </script>
+</body>
+</html>

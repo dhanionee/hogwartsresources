@@ -1,0 +1,25 @@
+{
+  "allowAnyonePublish": true,
+  "maxIssues": 40,
+  "readAnim": "/Game/Animation/Human/Stations/Silver/COM_03/SIG_STN_STND_FS_TreasureMap_Frustrated_v01_anm.SIG_STN_STND_FS_TreasureMap_Frustrated_v01_anm",
+  "prop": {
+    "enabled": true,
+    "mesh": "/Game/Gameplay/Stations/ChildProps/SM_HW_Newspaper_A.SM_HW_Newspaper_A",
+    "socket": "RightHand",
+    "offset": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "pitch": 0,
+      "yaw": 0,
+      "roll": 0,
+      "scale": 0.85
+    }
+  },
+  "sound": {
+    "banks": [
+      "ui_owlmail_akb"
+    ],
+    "open": "UI_OwlMail_Envelope_Open"
+  }
+}

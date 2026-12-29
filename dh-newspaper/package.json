@@ -1,0 +1,28 @@
+{
+  "name": "dh-newspaper",
+  "version": "1.0.0",
+  "author": "Hogwarts RP",
+  "description": "The Daily Prophet interactive moving-photo newspaper and Wanted Poster broadsheet.",
+  "license": "MIT",
+  "private": true,
+  "mafiahub": {
+    "serverScripts": [
+      "dist/server.js"
+    ],
+    "clientScripts": [
+      "dist/client.js"
+    ],
+    "files": [
+      "dist/client.js",
+      "dist/index.html",
+      "dist/fonts/**",
+      "dist/img/**"
+    ],
+    "exports": [
+      "publishIssue",
+      "listIssues"
+    ],
+    "errorBehavior": "continue",
+    "priority": -230
+  }
+}

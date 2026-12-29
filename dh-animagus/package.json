@@ -1,0 +1,31 @@
+{
+  "name": "dh-animagus",
+  "version": "1.0.0",
+  "author": "Hogwarts RP",
+  "description": "Animagus transformation, winged flight, and Patronus summon system using native ArcaneMP animal forms and Hogwarts Legacy VFX.",
+  "license": "MIT",
+  "private": true,
+  "mafiahub": {
+    "serverScripts": [
+      "dist/server.js"
+    ],
+    "clientScripts": [
+      "dist/client.js"
+    ],
+    "files": [
+      "dist/client.js",
+      "dist/index.html",
+      "dist/fonts/**",
+      "dist/assets/**",
+      "dist/img/**"
+    ],
+    "exports": [
+      "setAnimagusForm",
+      "getAnimagusForm",
+      "revertPlayer",
+      "summonPatronus"
+    ],
+    "errorBehavior": "continue",
+    "priority": -240
+  }
+}

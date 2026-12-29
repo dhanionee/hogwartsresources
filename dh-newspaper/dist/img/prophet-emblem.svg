@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <circle cx="64" cy="64" r="56" stroke="#17120c" stroke-width="4" />
+  <circle cx="64" cy="64" r="49" stroke="#17120c" stroke-width="1.5" stroke-dasharray="4 3" />
+  <path d="M64 20 L74 36 L64 46 L54 36 Z" fill="#c9972c" stroke="#17120c" stroke-width="2" />
+  <circle cx="64" cy="34" r="3" fill="#17120c" />
+  <path d="M22 50 C34 42, 48 44, 64 56 C80 44, 94 42, 106 50 C96 60, 86 64, 74 64 L64 76 L54 64 C42 64, 32 60, 22 50 Z" fill="#17120c" />
+  <path d="M28 52 C38 47, 48 49, 59 57" stroke="#e4cfa3" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M100 52 C90 47, 80 49, 69 57" stroke="#e4cfa3" stroke-width="1.5" stroke-linecap="round" />
+  <rect x="44" y="68" width="40" height="28" rx="2" fill="#e4cfa3" stroke="#17120c" stroke-width="3" />
+  <line x1="64" y1="68" x2="64" y2="96" stroke="#17120c" stroke-width="2" />
+  <line x1="49" y1="76" x2="59" y2="76" stroke="#17120c" stroke-width="2" />
+  <line x1="49" y1="82" x2="59" y2="82" stroke="#17120c" stroke-width="1.5" />
+  <line x1="49" y1="88" x2="59" y2="88" stroke="#17120c" stroke-width="1.5" />
+  <line x1="69" y1="76" x2="79" y2="76" stroke="#c9972c" stroke-width="2.5" />
+  <line x1="69" y1="82" x2="79" y2="82" stroke="#17120c" stroke-width="1.5" />
+  <line x1="69" y1="88" x2="79" y2="88" stroke="#17120c" stroke-width="1.5" />
+  <path d="M40 105 L64 98 L88 105 L82 110 L64 105 L46 110 Z" fill="#17120c" />
+</svg>

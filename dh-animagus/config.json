@@ -1,0 +1,79 @@
+{
+  "cooldownMs": 5000,
+  "patronusCooldownMs": 8000,
+  "disableDamageInForm": true,
+  "transformLeadMs": 480,
+  "revertClipDelayMs": 260,
+  "flightSpeedCmPerSec": 1150,
+  "defaultPatronus": "stag",
+  "sound": {
+    "banks": [
+      "spells_animagus_akb",
+      "ambientcreatures_animagus_akb"
+    ],
+    "transform": "wolf_animagus_spawn"
+  },
+  "animations": {
+    "toAnimal": "/Game/Animation/Human/Hu_BM_Spell_Animagus_2Cat_anm.Hu_BM_Spell_Animagus_2Cat_anm",
+    "toHuman": "/Game/Animation/Human/Hu_BM_Spell_Animagus_fromCat_anm.Hu_BM_Spell_Animagus_fromCat_anm"
+  },
+  "vfx": {
+    "transform": "/Game/VFX/Enemies/Dark_Wizards/VFX_P_CritFinisherEnemy_TransformSwirl.VFX_P_CritFinisherEnemy_TransformSwirl",
+    "transformBurst": "/Game/VFX/Potions/Polyjuice/VFX_NS_Polyjuice_Poof.VFX_NS_Polyjuice_Poof",
+    "transformRing": "/Game/VFX/Niagara/MechanicsFX/Transfiguration/VFX_NS_Swirl_Expand.VFX_NS_Swirl_Expand",
+    "transformFinish": "/Game/VFX/Particles/Magic/Apparition/P_Apparate.P_Apparate",
+    "patronusSpawn": "/Game/VFX/UI/Patronus/VFX_NS_Patronus_Spawn.VFX_NS_Patronus_Spawn",
+    "patronusGlow": "/Game/VFX/MasterMaterials/MaterialInstance/VFX_MI_CIN_Glow_Patronus.VFX_MI_CIN_Glow_Patronus"
+  },
+  "aliases": {
+    "cat": { "species": "Kneazle", "look": "cat", "size": 1.0, "icon": "https://cdn.tools.deniz.cyou/icons/items/beasts/UI_T_Kneazle_M_Default.webp" },
+    "kneazle": { "species": "Kneazle", "look": "species", "size": 1.0, "icon": "https://cdn.tools.deniz.cyou/icons/items/beasts/UI_T_Kneazle_M_Default.webp" },
+    "wolf": { "species": "AnimagusWolf", "look": "species", "size": 1.0, "icon": "" },
+    "owl": { "species": "Owl", "look": "species", "size": 1.0, "icon": "./assets/owl_emblem.png" },
+    "eagle": { "species": "GoldenEagle", "look": "species", "size": 1.0, "icon": "" },
+    "kestrel": { "species": "Kestrel", "look": "species", "size": 1.0, "icon": "" },
+    "stag": { "species": "Deer", "look": "species", "size": 1.0, "icon": "" },
+    "deer": { "species": "Deer", "look": "species", "size": 1.0, "icon": "" },
+    "hare": { "species": "Hare", "look": "species", "size": 1.0, "icon": "" },
+    "rat": { "species": "Rat", "look": "species", "size": 1.0, "icon": "" },
+    "toad": { "species": "Toad", "look": "species", "size": 1.0, "icon": "https://cdn.tools.deniz.cyou/icons/items/beasts/UI_T_GiantPurpleToad_M_Default.webp" },
+    "niffler": { "species": "Niffler", "look": "species", "size": 1.0, "icon": "https://cdn.tools.deniz.cyou/icons/items/beasts/UI_T_Niffler_M_Default.webp" },
+    "hippogriff": { "species": "Hippogriff", "look": "species", "size": 0.65, "icon": "https://cdn.tools.deniz.cyou/icons/items/beasts/UI_T_Hippogriff_M_Default.webp" },
+    "thestral": { "species": "Thestral", "look": "species", "size": 0.65, "icon": "https://cdn.tools.deniz.cyou/icons/items/beasts/UI_T_Thestral_M_Default.webp" },
+    "fwooper": { "species": "Fwooper", "look": "species", "size": 1.0, "icon": "https://cdn.tools.deniz.cyou/icons/items/beasts/UI_T_Fwooper_M_Default.webp" },
+    "phoenix": { "species": "Phoenix", "look": "species", "size": 0.7, "icon": "https://cdn.tools.deniz.cyou/icons/items/beasts/UI_T_Phoenix_Default.webp" },
+    "graphorn": { "species": "Graphorn", "look": "species", "size": 0.85, "icon": "https://cdn.tools.deniz.cyou/icons/items/beasts/UI_T_Graphorn.webp" },
+    "diricawl": { "species": "Diricawl", "look": "species", "size": 1.0, "icon": "https://cdn.tools.deniz.cyou/icons/items/beasts/UI_T_Diricawl.webp" },
+    "jobberknoll": { "species": "Jobberknoll", "look": "species", "size": 1.0, "icon": "https://cdn.tools.deniz.cyou/icons/items/beasts/UI_T_Jobberknoll_M_Default.webp" },
+    "mooncalf": { "species": "Mooncalf", "look": "species", "size": 1.0, "icon": "https://cdn.tools.deniz.cyou/icons/items/beasts/UI_T_Mooncalf_M_Default.webp" }
+  },
+  "patronus": {
+    "stag": {
+      "label": "Stag",
+      "mesh": "/Game/RiggedObjects/Characters/Creatures/Stag/SK_DeerStag.SK_DeerStag",
+      "animation": "/Game/Animation/Creatures/Deer/Deer_BM_Gallop_anm.Deer_BM_Gallop_anm",
+      "scale": 1.0,
+      "speed": 900,
+      "ttl": 3.5,
+      "yawOffset": -90
+    },
+    "rabbit": {
+      "label": "Rabbit",
+      "mesh": "/Game/RiggedObjects/Characters/Creatures/AnimalGuide/Rabbit/SK_Patronus_Rabbit.SK_Patronus_Rabbit",
+      "animation": "/Game/Animation/Creatures/Rabbit/Rabbit_Patronus_Gallop_Loop_anm.Rabbit_Patronus_Gallop_Loop_anm",
+      "scale": 1.25,
+      "speed": 850,
+      "ttl": 3.5,
+      "yawOffset": -90
+    },
+    "wolf": {
+      "label": "Wolf",
+      "mesh": "/Game/RiggedObjects/Characters/Creatures/Wolves/Animagus_Wolf/SK_Animagus_Wolf.SK_Animagus_Wolf",
+      "animation": "",
+      "scale": 1.0,
+      "speed": 900,
+      "ttl": 3.5,
+      "yawOffset": -90
+    }
+  }
+}
